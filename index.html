@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Advanced Quiz Game</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    </head>
+
+    <body>
+       <div class="container">
+            <!-- Start Screen -->
+            <div class="screen active" id="start-screen">
+                <h1><i class="fas fa-brain"></i> Advanced Quiz Game</h1>
+                <p class="subtitle">Test your knowledge across multiple categories!</p>
+                
+                <div class="settings-panel">
+                    <div class="setting-group">
+                        <label for="category-select"><i class="fas fa-list"></i> Category:</label>
+                        <select id="category-select">
+                            <option value="all">All Categories</option>
+                            <option value="general">General Knowledge</option>
+                            <option value="science">Science</option>
+                            <option value="technology">Technology</option>
+                            <option value="geography">Geography</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-group">
+                        <label for="difficulty-select"><i class="fas fa-signal"></i> Difficulty:</label>
+                        <select id="difficulty-select">
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                            <option value="mixed">Mixed</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-group">
+                        <label for="timer-toggle"><i class="fas fa-clock"></i> Timer:</label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="timer-toggle" checked>
+                            <label for="timer-toggle" class="toggle-label"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="high-score-display">
+                    <i class="fas fa-trophy"></i> High Score: <span id="high-score">0</span>
+                </div>
+
+                <button id="start-btn" class="btn-primary">
+                    <i class="fas fa-play"></i> Start Quiz
+                </button>
+            </div>
+
+            <!-- Quiz Screen -->
+            <div class="screen" id="quiz-screen">
+              <div class="quiz-header">
+                <div class="quiz-meta">
+                    <span class="category-badge" id="current-category">General</span>
+                    <span class="difficulty-badge" id="current-difficulty">Easy</span>
+                </div>
+                
+                <div class="timer-container" id="timer-container">
+                    <i class="fas fa-hourglass-half"></i>
+                    <span id="timer">15</span>s
+                </div>
+
+                <h2 id="question-text">Question goes here</h2>
+                
+                <div class="quiz-info">
+                    <p>
+                        <i class="fas fa-question-circle"></i>
+                        Question <span id="current-question">1</span> of <span id="total-questions">10</span>
+                    </p>
+
+                    <p>
+                        <i class="fas fa-star"></i>
+                        Score: <span id="score">0</span>
+                    </p>
+                </div>
+            </div>
+            
+            <div id="answer-container" class="answer-container">
+                <!-- Answer buttons will be dynamically added here -->
+            </div>
+        
+            <div class="progress-bar">
+                <div id="progress" class="progress"></div>
+            </div>
+
+            <div class="streak-indicator" id="streak-indicator">
+                <i class="fas fa-fire"></i> Streak: <span id="streak">0</span>
+            </div>
+       </div>
+
+       <!-- Result Screen -->
+       <div id="result-screen" class="screen">
+            <h1><i class="fas fa-flag-checkered"></i> Quiz Complete!</h1>
+            
+            <div class="result-info">
+                <div class="score-circle">
+                    <svg width="200" height="200">
+                        <circle cx="100" cy="100" r="90" class="score-bg"></circle>
+                        <circle cx="100" cy="100" r="90" class="score-fill" id="score-circle"></circle>
+                    </svg>
+                    <div class="score-text">
+                        <span id="percentage">0</span>%
+                    </div>
+                </div>
+
+                <div class="result-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Correct: <strong id="correct-answers">0</strong></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Wrong: <strong id="wrong-answers">0</strong></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-fire"></i>
+                        <span>Best Streak: <strong id="best-streak">0</strong></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Avg Time: <strong id="avg-time">0</strong>s</span>
+                    </div>
+                </div>
+
+                <div id="result-message" class="result-message">Good Job!</div>
+                
+                <div id="new-high-score" class="new-high-score hidden">
+                    <i class="fas fa-trophy"></i> New High Score!
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button id="restart-btn" class="btn-primary">
+                    <i class="fas fa-redo"></i> Play Again
+                </button>
+                <button id="home-btn" class="btn-secondary">
+                    <i class="fas fa-home"></i> Home
+                </button>
+            </div>
+       </div>
+
+       </div>
+
+       <script src="script.js"></script>
+
+    </body>
+</html>
