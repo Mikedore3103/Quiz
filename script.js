@@ -348,7 +348,7 @@ function filterQuestions() {
   
   let filtered = allQuestions;
   
-  // Filter by category
+  // Filter By Category
   if (category !== 'all') {
     filtered = filtered.filter(q => q.category === category);
   }
